@@ -1,0 +1,71 @@
+{
+  "lpa_runs": [
+    {
+      "num_communities": 155,
+      "modularity": 0.7733997877806583,
+      "nmi": 0.6124008929203415,
+      "ari": 0.5199388113305442,
+      "max_community_size": 1419,
+      "seed": 42,
+      "iterations": 100
+    },
+    {
+      "num_communities": 133,
+      "modularity": 0.7963868105818341,
+      "nmi": 0.6162245540662826,
+      "ari": 0.526654319799598,
+      "max_community_size": 1100,
+      "seed": 43,
+      "iterations": 100
+    },
+    {
+      "num_communities": 127,
+      "modularity": 0.7888616897951238,
+      "nmi": 0.6367199542553909,
+      "ari": 0.5857190925246446,
+      "max_community_size": 1459,
+      "seed": 44,
+      "iterations": 100
+    },
+    {
+      "num_communities": 127,
+      "modularity": 0.7896090316250772,
+      "nmi": 0.6330940088284788,
+      "ari": 0.5970026898436154,
+      "max_community_size": 1586,
+      "seed": 45,
+      "iterations": 100
+    },
+    {
+      "num_communities": 153,
+      "modularity": 0.7706474797596435,
+      "nmi": 0.6170878144294235,
+      "ari": 0.5473121023074766,
+      "max_community_size": 1607,
+      "seed": 46,
+      "iterations": 100
+    }
+  ],
+  "lpa_mean": {
+    "num_communities": 139.0,
+    "modularity": 0.7837809599084674,
+    "nmi": 0.6231054448999835,
+    "ari": 0.5553254031611757,
+    "max_community_size": 1434.2
+  },
+  "lpa_std": {
+    "num_communities": 12.457929201917949,
+    "modularity": 0.009989441855089628,
+    "nmi": 0.009831299431636588,
+    "ari": 0.03098137334405773,
+    "max_community_size": 181.9004123139912
+  },
+  "louvain": {
+    "num_communities": 28,
+    "modularity": 0.8152490593975711,
+    "nmi": 0.6140422947747155,
+    "ari": 0.5433126015191507,
+    "max_community_size": 1089,
+    "seed": 42
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "server": "http://localhost:7070",
+  "auth_user": "admin",
+  "existing_python_plugins": [],
+  "existing_cpp_plugins": [],
+  "attempts": [
+    {
+      "plugin": "lastfm_bfs",
+      "file": "lastfm_bfs.py",
+      "code_bytes": 2490,
+      "rest_result": {
+        "status": 400,
+        "body": "{\"error_message\":\"Illegal JSON content.\"}"
+      },
+      "bolt_result": "{neo4j_code: PluginDisabled} {message: No permission to load or delete plugin, please use correct config and restart server!"
+    },
+    {
+      "plugin": "lastfm_pagerank",
+      "file": "lastfm_pagerank.py",
+      "code_bytes": 3259,
+      "rest_result": {
+        "status": 400,
+        "body": "{\"error_message\":\"Illegal JSON content.\"}"
+      },
+      "bolt_result": "{neo4j_code: PluginDisabled} {message: No permission to load or delete plugin, please use correct config and restart server!"
+    },
+    {
+      "plugin": "lastfm_lpa",
+      "file": "lastfm_lpa.py",
+      "code_bytes": 3013,
+      "rest_result": {
+        "status": 400,
+        "body": "{\"error_message\":\"Illegal JSON content.\"}"
+      },
+      "bolt_result": "{neo4j_code: PluginDisabled} {message: No permission to load or delete plugin, please use correct config and restart server!"
+    },
+    {
+      "plugin": "lastfm_node2vec",
+      "file": "lastfm_node2vec.py",
+      "code_bytes": 6696,
+      "rest_result": {
+        "status": 400,
+        "body": "{\"error_message\":\"Illegal JSON content.\"}"
+      },
+      "bolt_result": "{neo4j_code: PluginDisabled} {message: No permission to load or delete plugin, please use correct config and restart server!"
+    }
+  ],
+  "list_after_load": [],
+  "call_test": "{neo4j_code: InputError} {message: Plugin [_fma_lastfm_pagerank] does not exist.} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. Plugin [_fma_lastfm_pagerank] does not exist.}",
+  "registered": false,
+  "conclusion": "服务器未开启 enable_plugin=true，REST/Bolt 注册均被拒绝；改为本地兼容层原样执行插件代码"
+}

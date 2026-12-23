@@ -1,0 +1,220 @@
+{
+  "user_count": 7624,
+  "edge_count": 55612,
+  "meta_count_detail": [
+    {
+      "is_vertex": true,
+      "label": "User",
+      "count": 7624
+    },
+    {
+      "is_vertex": false,
+      "label": "FRIEND",
+      "count": 55612
+    }
+  ],
+  "target_distribution": [
+    {
+      "target": 17,
+      "users": 1572
+    },
+    {
+      "target": 10,
+      "users": 1303
+    },
+    {
+      "target": 0,
+      "users": 1098
+    },
+    {
+      "target": 6,
+      "users": 655
+    },
+    {
+      "target": 14,
+      "users": 570
+    },
+    {
+      "target": 3,
+      "users": 515
+    },
+    {
+      "target": 8,
+      "users": 468
+    },
+    {
+      "target": 5,
+      "users": 391
+    },
+    {
+      "target": 15,
+      "users": 257
+    },
+    {
+      "target": 16,
+      "users": 254
+    },
+    {
+      "target": 11,
+      "users": 138
+    },
+    {
+      "target": 7,
+      "users": 82
+    },
+    {
+      "target": 2,
+      "users": 73
+    },
+    {
+      "target": 13,
+      "users": 63
+    },
+    {
+      "target": 9,
+      "users": 58
+    },
+    {
+      "target": 12,
+      "users": 57
+    },
+    {
+      "target": 1,
+      "users": 54
+    },
+    {
+      "target": 4,
+      "users": 16
+    }
+  ],
+  "top_degree": [
+    {
+      "user_id": 7237,
+      "degree": 216
+    },
+    {
+      "user_id": 3530,
+      "degree": 175
+    },
+    {
+      "user_id": 4785,
+      "degree": 174
+    },
+    {
+      "user_id": 524,
+      "degree": 172
+    },
+    {
+      "user_id": 3450,
+      "degree": 159
+    },
+    {
+      "user_id": 2510,
+      "degree": 140
+    },
+    {
+      "user_id": 3597,
+      "degree": 124
+    },
+    {
+      "user_id": 2854,
+      "degree": 119
+    },
+    {
+      "user_id": 5127,
+      "degree": 119
+    },
+    {
+      "user_id": 6101,
+      "degree": 119
+    }
+  ],
+  "two_hop_user0": [
+    {
+      "neighbor_id": 747,
+      "target": 8
+    },
+    {
+      "neighbor_id": 0,
+      "target": 8
+    },
+    {
+      "neighbor_id": 2020,
+      "target": 8
+    },
+    {
+      "neighbor_id": 3683,
+      "target": 8
+    },
+    {
+      "neighbor_id": 3855,
+      "target": 8
+    },
+    {
+      "neighbor_id": 4704,
+      "target": 8
+    },
+    {
+      "neighbor_id": 5610,
+      "target": 8
+    },
+    {
+      "neighbor_id": 5892,
+      "target": 8
+    },
+    {
+      "neighbor_id": 6363,
+      "target": 8
+    }
+  ],
+  "pagerank_time_sec": 1.095,
+  "top_pagerank": [
+    {
+      "id": 3530,
+      "pagerank": 0.05152291795850677
+    },
+    {
+      "id": 7237,
+      "pagerank": 0.050242413926323407
+    },
+    {
+      "id": 3450,
+      "pagerank": 0.046520002443352686
+    },
+    {
+      "id": 4785,
+      "pagerank": 0.04391044262274163
+    },
+    {
+      "id": 4811,
+      "pagerank": 0.03627822694890442
+    },
+    {
+      "id": 524,
+      "pagerank": 0.03608453843726233
+    },
+    {
+      "id": 2510,
+      "pagerank": 0.03547058376978814
+    },
+    {
+      "id": 5127,
+      "pagerank": 0.0347149306927783
+    },
+    {
+      "id": 2854,
+      "pagerank": 0.03283563470648566
+    },
+    {
+      "id": 5274,
+      "pagerank": 0.03011804522972759
+    }
+  ],
+  "shortest_path_0_1": [
+    {
+      "nodeCount": 7,
+      "totalCost": 6.0,
+      "path": "[V[0],E[0_747_0_0_0],V[747],E[747_3855_0_0_0],V[3855],E[3855_3655_0_0_0],V[3655],E[3655_6241_0_0_0],V[6241],E[6241_1222_0_0_0],V[1222],E[1222_1_0_0_0],V[1]]"
+    }
+  ]
+}

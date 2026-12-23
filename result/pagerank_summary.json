@@ -1,0 +1,87 @@
+{
+  "spearman_pagerank_vs_degree": 0.9825744716613476,
+  "pearson_log_pagerank_vs_degree": 0.8047528807886787,
+  "top10_overlap": 8,
+  "top10": [
+    {
+      "id": 3530,
+      "pagerank": 0.05152291795850677,
+      "degree": 175,
+      "rank_pagerank": 1,
+      "rank_degree": 2,
+      "target": 17
+    },
+    {
+      "id": 7237,
+      "pagerank": 0.050242413926323407,
+      "degree": 216,
+      "rank_pagerank": 2,
+      "rank_degree": 1,
+      "target": 0
+    },
+    {
+      "id": 3450,
+      "pagerank": 0.046520002443352686,
+      "degree": 159,
+      "rank_pagerank": 3,
+      "rank_degree": 5,
+      "target": 17
+    },
+    {
+      "id": 4785,
+      "pagerank": 0.04391044262274163,
+      "degree": 174,
+      "rank_pagerank": 4,
+      "rank_degree": 3,
+      "target": 6
+    },
+    {
+      "id": 4811,
+      "pagerank": 0.03627822694890442,
+      "degree": 113,
+      "rank_pagerank": 5,
+      "rank_degree": 11,
+      "target": 17
+    },
+    {
+      "id": 524,
+      "pagerank": 0.03608453843726233,
+      "degree": 172,
+      "rank_pagerank": 6,
+      "rank_degree": 4,
+      "target": 15
+    },
+    {
+      "id": 2510,
+      "pagerank": 0.03547058376978814,
+      "degree": 140,
+      "rank_pagerank": 7,
+      "rank_degree": 6,
+      "target": 14
+    },
+    {
+      "id": 5127,
+      "pagerank": 0.0347149306927783,
+      "degree": 119,
+      "rank_pagerank": 8,
+      "rank_degree": 8,
+      "target": 17
+    },
+    {
+      "id": 2854,
+      "pagerank": 0.03283563470648566,
+      "degree": 119,
+      "rank_pagerank": 9,
+      "rank_degree": 8,
+      "target": 0
+    },
+    {
+      "id": 5274,
+      "pagerank": 0.03011804522972759,
+      "degree": 102,
+      "rank_pagerank": 10,
+      "rank_degree": 15,
+      "target": 17
+    }
+  ]
+}

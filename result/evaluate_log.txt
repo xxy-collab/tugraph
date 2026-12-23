@@ -1,0 +1,30 @@
+/Users/a........./.workbuddy/binaries/python/versions/3.13.12/lib/python3.13/site-packages/node2vec/edges.py:6: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+graph summary: {'n_nodes': 7624, 'n_edges_undirected': 27806, 'avg_degree': 7.2943336831059815, 'density': 0.0009568849118596328, 'transitivity': 0.178622548153384, 'avg_clustering': 0.219418424327086, 'n_components': 1, 'largest_component': 7624, 'isolated_nodes': 0, 'n_classes': 18}
+LPA seed 42 {'num_communities': 155, 'modularity': 0.7733997877806583, 'nmi': 0.6124008929203415, 'ari': 0.5199388113305442, 'max_community_size': 1419, 'seed': 42, 'iterations': 100}
+LPA seed 43 {'num_communities': 133, 'modularity': 0.7963868105818341, 'nmi': 0.6162245540662826, 'ari': 0.526654319799598, 'max_community_size': 1100, 'seed': 43, 'iterations': 100}
+LPA seed 44 {'num_communities': 127, 'modularity': 0.7888616897951238, 'nmi': 0.6367199542553909, 'ari': 0.5857190925246446, 'max_community_size': 1459, 'seed': 44, 'iterations': 100}
+LPA seed 45 {'num_communities': 127, 'modularity': 0.7896090316250772, 'nmi': 0.6330940088284788, 'ari': 0.5970026898436154, 'max_community_size': 1586, 'seed': 45, 'iterations': 100}
+LPA seed 46 {'num_communities': 153, 'modularity': 0.7706474797596435, 'nmi': 0.6170878144294235, 'ari': 0.5473121023074766, 'max_community_size': 1607, 'seed': 46, 'iterations': 100}
+Louvain: {'num_communities': 28, 'modularity': 0.8152490593975711, 'nmi': 0.6140422947747155, 'ari': 0.5433126015191507, 'max_community_size': 1089, 'seed': 42}
+LPA community sizes (top 10 largest): [1100, 1099, 934, 932, 558, 353, 300, 285, 196, 128]
+PageRank vs degree: spearman=0.983, pearson(log)=0.805, top10 overlap=8
+eval p1_q05_d128 acc=0.8138 macroF1=0.7144 P@10=0.7882
+eval p1_q1_d128 acc=0.8151 macroF1=0.7263 P@10=0.7881
+eval p1_q1_d64 acc=0.7961 macroF1=0.6940 P@10=0.7959
+eval p1_q2_d128 acc=0.8085 macroF1=0.7078 P@10=0.7863
+Top-10 similar users of user 0:
+    query_id  neighbor_id  ...  neighbor_target  is_direct_friend
+0         0          747  ...                8              True
+1         0         3683  ...                8             False
+2         0         4568  ...                8             False
+3         0         4704  ...                8             False
+4         0         6363  ...                8             False
+5         0          636  ...                8             False
+6         0         1040  ...                8             False
+7         0         3822  ...                8             False
+8         0         3855  ...                8             False
+9         0         5892  ...                8             False
+
+[10 rows x 6 columns]
+done. embeddings evaluated: 4

@@ -1,0 +1,16 @@
+{
+  "walks": 38120,
+  "vocab_size": 7624,
+  "vector_size": 48,
+  "p": 1.0,
+  "q": 1.0,
+  "walk_len": 12,
+  "num_walks": 5,
+  "max_starts": 7624,
+  "epochs": 3,
+  "window": 3,
+  "neg_samples": 4,
+  "elapsed": 135.38,
+  "elapsed_s": 135.49,
+  "coverage": 1.0
+}

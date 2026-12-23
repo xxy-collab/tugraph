@@ -1,0 +1,41 @@
+{
+  "vertex_schema_User": [
+    {
+      "schema": "{\"label\":\"User\",\"primary\":\"id\",\"properties\":[{\"index\":false,\"name\":\"feature_count\",\"optional\":false,\"type\":\"INT32\"},{\"index\":true,\"name\":\"id\",\"optional\":false,\"type\":\"INT64\",\"unique\":true},{\"index\":true,\"name\":\"target\",\"optional\":false,\"type\":\"INT32\",\"unique\":false},{\"index\":false,\"name\":\"features_json\",\"optional\":false,\"type\":\"STRING\"}],\"type\":\"VERTEX\"}"
+    }
+  ],
+  "edge_labels": [
+    {
+      "label": "FRIEND"
+    }
+  ],
+  "add_index_target": {
+    "error": "{neo4j_code: IndexExist} {message: VertexIndex [User:target] already exist.} {gql_status: 50N42} {gql_status_description: error: general processing exception - unexpected error. VertexIndex [User:target] already exist.}"
+  },
+  "indexes": [
+    {
+      "label": "User",
+      "field": "target",
+      "unique": false,
+      "pair_unique": false
+    },
+    {
+      "label": "User",
+      "field": "id",
+      "unique": true,
+      "pair_unique": false
+    }
+  ],
+  "param_query_user0_target8": {
+    "rows": [
+      {
+        "src": 0,
+        "dst": 747,
+        "target": 8
+      }
+    ],
+    "elapsed_s": 0.0328
+  },
+  "indexed_count_query_min_s": 0.0335,
+  "native_plugins": []
+}

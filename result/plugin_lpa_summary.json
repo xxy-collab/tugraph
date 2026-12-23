@@ -1,0 +1,26 @@
+{
+  "max_iter": 30,
+  "iterations_used": 30,
+  "plugin_elapsed_s": 0.49,
+  "num_communities": 214,
+  "modularity": 0.7681191194936192,
+  "nmi_vs_target": 0.6291895749278702,
+  "ari_vs_target": 0.5707039765733043,
+  "max_community_size": 1119,
+  "nmi_vs_python_lpa": 0.830765477093682,
+  "ari_vs_python_lpa": 0.7643285232842562,
+  "nmi_vs_louvain": 0.7548601008708532,
+  "ari_vs_louvain": 0.6879162773183659,
+  "community_size_top10": [
+    1119,
+    1105,
+    1048,
+    473,
+    459,
+    387,
+    341,
+    287,
+    284,
+    263
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "params": {
+    "p": 1.0,
+    "q": 1.0,
+    "walk_len": 12,
+    "num_walks": 5,
+    "max_starts": 7624,
+    "vector_size": 48,
+    "epochs": 3,
+    "learning_rate": 0.05,
+    "neg_samples": 4,
+    "window": 3,
+    "seed": 42
+  },
+  "vocab_size": 7624,
+  "coverage": 1.0,
+  "walks": 38120,
+  "elapsed_s": 135.49,
+  "friend_hit5_plugin": 0.598,
+  "friend_hit5_gensim_baseline": 0.884,
+  "n_queries": 200,
+  "covered_labeled_nodes": 7624,
+  "covered_accuracy": 0.8387237762237763,
+  "covered_macro_f1": 0.7543445923214357,
+  "examples": [
+    {
+      "query_user": 2772,
+      "top5_cosine_similar": [
+        7568,
+        2404,
+        6952,
+        370,
+        1940
+      ],
+      "actual_friends_sample": [
+        291,
+        370,
+        1940,
+        2162,
+        2404,
+        6952,
+        7143,
+        7568
+      ]
+    },
+    {
+      "query_user": 3813,
+      "top5_cosine_similar": [
+        5432,
+        6107,
+        1860,
+        2000,
+        2177
+      ],
+      "actual_friends_sample": [
+        1150,
+        1189,
+        1349,
+        1860,
+        1956,
+        2000,
+        2170,
+        2340
+      ]
+    },
+    {
+      "query_user": 3430,
+      "top5_cosine_similar": [
+        1960,
+        5815,
+        7194,
+        1305,
+        2550
+      ],
+      "actual_friends_sample": [
+        95,
+        429,
+        1008,
+        1305,
+        1326,
+        1721,
+        1960,
+        2036
+      ]
+    }
+  ],
+  "baseline_same_protocol_accuracy": 0.8155594405594405,
+  "baseline_same_protocol_macro_f1": 0.7092505008033743
+}

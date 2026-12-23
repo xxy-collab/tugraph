@@ -1,0 +1,125 @@
+{
+  "plugin_params": {
+    "max_iter": 30,
+    "damping": 0.85
+  },
+  "iterations_used": 30,
+  "plugin_elapsed_s": 0.44,
+  "n_vertices": 7624,
+  "spearman_plugin_vs_native": 0.9685535833153103,
+  "kendall_plugin_vs_native": 0.8496453391327397,
+  "pearson_plugin_vs_native": 0.9775771963588938,
+  "top10_overlap": 9,
+  "top15_overlap": 14,
+  "spearman_plugin_vs_networkx": 0.9999999565788156,
+  "spearman_native_vs_networkx": 0.9685575153942092,
+  "score_sums_native_plugin_nx": [
+    14.376721569665962,
+    0.99999957,
+    0.9999999999999999
+  ],
+  "plugin_top10": [
+    {
+      "id": 4811,
+      "pagerank_plugin": 0.00327139,
+      "pagerank_native": 0.03627822694890442
+    },
+    {
+      "id": 4785,
+      "pagerank_plugin": 0.00323872,
+      "pagerank_native": 0.04391044262274163
+    },
+    {
+      "id": 3530,
+      "pagerank_plugin": 0.00273096,
+      "pagerank_native": 0.05152291795850677
+    },
+    {
+      "id": 7237,
+      "pagerank_plugin": 0.00260981,
+      "pagerank_native": 0.050242413926323407
+    },
+    {
+      "id": 3450,
+      "pagerank_plugin": 0.00244781,
+      "pagerank_native": 0.046520002443352686
+    },
+    {
+      "id": 2854,
+      "pagerank_plugin": 0.00233153,
+      "pagerank_native": 0.03283563470648566
+    },
+    {
+      "id": 2510,
+      "pagerank_plugin": 0.00231587,
+      "pagerank_native": 0.03547058376978814
+    },
+    {
+      "id": 524,
+      "pagerank_plugin": 0.00200143,
+      "pagerank_native": 0.03608453843726233
+    },
+    {
+      "id": 5127,
+      "pagerank_plugin": 0.00189691,
+      "pagerank_native": 0.0347149306927783
+    },
+    {
+      "id": 6101,
+      "pagerank_plugin": 0.00178071,
+      "pagerank_native": 0.028107952310064774
+    }
+  ],
+  "native_top10": [
+    {
+      "id": 3530,
+      "pagerank_native": 0.05152291795850677,
+      "pagerank_plugin": 0.00273096
+    },
+    {
+      "id": 7237,
+      "pagerank_native": 0.050242413926323407,
+      "pagerank_plugin": 0.00260981
+    },
+    {
+      "id": 3450,
+      "pagerank_native": 0.046520002443352686,
+      "pagerank_plugin": 0.00244781
+    },
+    {
+      "id": 4785,
+      "pagerank_native": 0.04391044262274163,
+      "pagerank_plugin": 0.00323872
+    },
+    {
+      "id": 4811,
+      "pagerank_native": 0.03627822694890442,
+      "pagerank_plugin": 0.00327139
+    },
+    {
+      "id": 524,
+      "pagerank_native": 0.03608453843726233,
+      "pagerank_plugin": 0.00200143
+    },
+    {
+      "id": 2510,
+      "pagerank_native": 0.03547058376978814,
+      "pagerank_plugin": 0.00231587
+    },
+    {
+      "id": 5127,
+      "pagerank_native": 0.0347149306927783,
+      "pagerank_plugin": 0.00189691
+    },
+    {
+      "id": 2854,
+      "pagerank_native": 0.03283563470648566,
+      "pagerank_plugin": 0.00233153
+    },
+    {
+      "id": 5274,
+      "pagerank_native": 0.03011804522972759,
+      "pagerank_plugin": 0.00169707
+    }
+  ]
+}
