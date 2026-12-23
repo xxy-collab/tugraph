@@ -2,11 +2,6 @@
 
 **基于 TuGraph 的 LastFM Asia 社交网络分析：Cypher 查询、PageRank、社区发现与 Node2Vec 节点嵌入**
 
-- 课程：专业综合实践（2026 年秋）
-- 实验平台：TuGraph 4.5.2（远程实例，Bolt 7687 / HTTP 7070；连接参数通过环境变量配置）
-- 数据规模：7,624 节点 / 27,806 无向边 / 18 类标签
-- 完成日期：2026-12-23
-
 > 本文是课程「专业综合实践」实验二的完整实验记录：在 **TuGraph 4.5.2** 上对 **LastFM Asia Social Network**（7,624 个用户节点、27,806 条好友关系、18 类国家标签）完成图建模与导入、OpenCypher 查询、PageRank、LPA / Louvain 社区发现、Node2Vec 节点嵌入，并参照课程示例实现 BFS、PageRank、LPA、Node2Vec 四个 TuGraph Python 存储过程做交叉验证。
 
 ## 0. 仓库说明
