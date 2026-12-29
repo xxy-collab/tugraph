@@ -3,6 +3,15 @@
 __pycache__/
 *.log
 .env
-live_result/
+live_result/*
+!live_result/edges_from_tugraph.csv
+!live_result/rounds.csv
+!live_result/replay.csv
+!live_result/round_1.csv
+!live_result/round_2.csv
+!live_result/round_5.csv
+!live_result/round_10.csv
+!live_result/round_30.csv
+!live_result/round_60.csv
 tugraph_import/
 .DS_Store

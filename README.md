@@ -230,7 +230,7 @@ for i in range(100):
 
 第 10 轮到第 30 轮，归一化距离由 0.20168 增至 0.23237，表明该指标不必逐轮下降。到第 60 轮，原生首位仍与第 30 轮不同。若分析目标为稳态中心性，应同时报告初值、轮数和残差，并检验排名稳定性。
 
-上述结果支持一种可复现的等效初值。转移矩阵可能把不同初值映射到相同的首轮向量，故仅用输出不能唯一确定内部初始化代码。原始数据见 live_result/rounds.csv 和 replay.csv。
+上述结果支持一种可复现的等效初值。转移矩阵可能把不同初值映射到相同的首轮向量，故仅用输出不能唯一确定内部初始化代码。各轮原始分值见 live_result/round_*.csv，统计结果见 rounds.csv 与 replay.csv。
 
 ---
 ## 5　社区发现与国家标签的一致性
@@ -444,7 +444,7 @@ r 为每节点游走次数，L 为游走长度，E 为训练轮数，P 为每轮
 
 如需核对在线实例，设置环境变量 TUGRAPH_URI、TUGRAPH_USER、TUGRAPH_PASSWORD，运行 scripts/run_tugraph_queries.py，输出至 live_result。仅在空白实例首次建图时运行 scripts/preprocess.py 和 scripts/import_to_tugraph.py。已有同名子图时导入脚本会停止。
 
-PyCharm 测试运行器先运行 test_pipeline.py 复核在线基准与写回结果。test_rank.py 只读采集六组原生向量，test_diag.py 使用同一边表复算。test_art.py 和 test_equations.py 分别生成示意图与公式，随后运行 report.py。网络连接与发布选项见《在线流程》。
+PyCharm 测试运行器先运行 test_pipeline.py 复核在线基准与写回结果。test_rank.py 只读采集六组原生向量，test_diag.py 使用同一边表复算。test_art.py 和 test_equations.py 分别生成示意图与公式，随后运行 report.py。仓库已附六轮分值与边表，可直接离线运行 test_diag.py 复算。网络连接与发布选项见《在线流程》。
 
 ---
 ## 附录 B　TuGraph 在线核验与结果回写
@@ -529,7 +529,7 @@ Python 根据 TuGraph 回读数据绘制。左图数值为余弦相似度，橙�
 | 图号 | 界面位置 | 核验内容 | 在线显示摘要 |
 |---|---|---|---|
 | 15 | 图项目首页 | 子图管理 | lastfm：1 类点 / 7,624 点，1 类边 / 55,612 边；lastfm_analysis_42：7,624 点、38,120 边 |
-| 16 | 图构建 · 模型定义 | User 与 FRIEND 图模型 | 点类型 1 个（User），边类型 1 个（FRIEND 自环） |
+| 16 | 图构建 · 模型定义 | User 与 FRIEND 图模型 | 点类型 1 个（User），边类型 1 个（FRIEND，User → User） |
 | 17 | 图构建 · 编辑点类型 | User 属性与索引 | feature_count INT32、id INT64 主键、target INT32、features_json STRING；索引 #1 id 唯一、#2 target |
 | 18 | lastfm · 语句查询 | 导入后节点、边数量 | User 7,624；FRIEND 55,612 |
 | 19 | lastfm · 语句查询 | 度排序 Cypher 结果 | 7237：216，3530：175，4785：174，524：172，3450：159，2510：140，3597：124，6101：119 |
@@ -550,7 +550,7 @@ Python 根据 TuGraph 回读数据绘制。左图数值为余弦相似度，橙�
 **图 15　图项目首页与子图管理**  
 *Fig. 15  Graph projects and subgraph management*
 
-图构建页的模型定义画布显示点类型 User 与边类型 FRIEND。FRIEND 的起点和终点均为 User，画布上呈现为指向自身的自环；属性图存储时每对好友写入方向相反的两条边。
+图构建页的模型定义画布显示点类型 User 与边类型 FRIEND。FRIEND 的起点和终点类型均为 User。模型画布上的环形连线表示类型约束。实际数据中每对好友由两个不同的用户组成，双向存储后不存在自环。
 
 ![User 与 FRIEND 图模型](screenshots/ui_02_model_graph.png)
 

@@ -89,7 +89,7 @@ class Pipeline(unittest.TestCase):
   print(df.head().to_string(),flush=True)
   runpy.run_path('draw_online.py')
   checks=[]
-  for line in (out/'verify.cypher').read_text().splitlines():
+  for line in Path('分析图查询.cypher').read_text(encoding='utf-8').splitlines():
    q=line.rstrip(';')
    checks.append(dict(query=q,rows=query(q)))
   assert [r['neighbor'] for r in checks[0]['rows']]==df[df.src==0].dst.tolist()
