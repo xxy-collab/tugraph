@@ -1,0 +1,11 @@
+{
+  "time": "2026-12-29T15:10:57.987570+08:00",
+  "graph": "lastfm_analysis_42",
+  "query": "MATCH (n:Analysis) RETURN count(n) AS users, count(DISTINCT n.community) AS communities",
+  "rows": [
+    {
+      "users": 7624,
+      "communities": 27
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "time": "2026-12-29T15:10:51.745755+08:00",
+  "graph": "lastfm",
+  "query": "MATCH (u:User)-[:FRIEND]->(v:User) RETURN u.id AS id, count(v) AS degree ORDER BY degree DESC LIMIT 10",
+  "rows": [
+    {
+      "id": 7237,
+      "degree": 216
+    },
+    {
+      "id": 3530,
+      "degree": 175
+    },
+    {
+      "id": 4785,
+      "degree": 174
+    },
+    {
+      "id": 524,
+      "degree": 172
+    },
+    {
+      "id": 3450,
+      "degree": 159
+    },
+    {
+      "id": 2510,
+      "degree": 140
+    },
+    {
+      "id": 3597,
+      "degree": 124
+    },
+    {
+      "id": 6101,
+      "degree": 119
+    },
+    {
+      "id": 5127,
+      "degree": 119
+    },
+    {
+      "id": 2854,
+      "degree": 119
+    }
+  ]
+}

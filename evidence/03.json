@@ -1,0 +1,17 @@
+{
+  "time": "2026-12-29T15:10:51.493778+08:00",
+  "graph": "lastfm",
+  "query": "CALL dbms.meta.countDetail()",
+  "rows": [
+    {
+      "is_vertex": true,
+      "label": "User",
+      "count": 7624
+    },
+    {
+      "is_vertex": false,
+      "label": "FRIEND",
+      "count": 55612
+    }
+  ]
+}

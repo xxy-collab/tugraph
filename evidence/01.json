@@ -1,0 +1,15 @@
+{
+  "time": "2026-12-29T15:10:57.917563+08:00",
+  "graph": "default",
+  "query": "CALL dbms.graph.listGraphs()",
+  "rows": [
+    {
+      "graph_name": "lastfm",
+      "configuration": "{\"description\":\"LastFM Asia Social Network\",\"max_size_GB\":4096}"
+    },
+    {
+      "graph_name": "lastfm_analysis_42",
+      "configuration": "{\"description\":\"LastFM Node2Vec 64 and Louvain seed 42\",\"max_size_GB\":1}"
+    }
+  ]
+}

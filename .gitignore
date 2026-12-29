@@ -1,11 +1,8 @@
-.DS_Store
+.deps/
+.idea/
 __pycache__/
-*.pyc
+*.log
 .env
-data/raw/
+live_result/
 tugraph_import/
-result/node2vec_embeddings_*.csv
-result/plugin_node2vec_raw.json
-result/plugin_node2vec_embeddings.csv
-result/tsne_embedding.npy
-result/log_*.txt
+.DS_Store

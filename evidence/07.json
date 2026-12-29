@@ -1,0 +1,12 @@
+{
+  "time": "2026-12-29T15:10:52.533743+08:00",
+  "graph": "lastfm",
+  "query": "MATCH (x:User {id:0}), (y:User {id:1}) CALL algo.shortestPath(x,y) YIELD nodeCount,totalCost,path RETURN nodeCount,totalCost,path",
+  "rows": [
+    {
+      "nodeCount": 7,
+      "totalCost": 6.0,
+      "path": "[V[0],E[0_747_0_0_0],V[747],E[747_3855_0_0_0],V[3855],E[3855_3655_0_0_0],V[3655],E[3655_6241_0_0_0],V[6241],E[6241_1222_0_0_0],V[1222],E[1222_1_0_0_0],V[1]]"
+    }
+  ]
+}

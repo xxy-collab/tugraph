@@ -1,0 +1,42 @@
+{
+  "time": "2026-12-29T15:10:51.784213+08:00",
+  "graph": "lastfm",
+  "query": "MATCH (a:User {id:0})-[:FRIEND]->(b:User)-[:FRIEND]->(c:User) WHERE c.id <> a.id RETURN a.id AS src,b.id AS mid,c.id AS dst",
+  "rows": [
+    {
+      "src": 0,
+      "mid": 747,
+      "dst": 2020
+    },
+    {
+      "src": 0,
+      "mid": 747,
+      "dst": 3683
+    },
+    {
+      "src": 0,
+      "mid": 747,
+      "dst": 3855
+    },
+    {
+      "src": 0,
+      "mid": 747,
+      "dst": 4704
+    },
+    {
+      "src": 0,
+      "mid": 747,
+      "dst": 5610
+    },
+    {
+      "src": 0,
+      "mid": 747,
+      "dst": 5892
+    },
+    {
+      "src": 0,
+      "mid": 747,
+      "dst": 6363
+    }
+  ]
+}

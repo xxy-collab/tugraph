@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-29T15:10:51.454806+08:00",
+  "graph": "lastfm",
+  "query": "CALL db.edgeLabels()",
+  "rows": [
+    {
+      "label": "FRIEND"
+    }
+  ]
+}

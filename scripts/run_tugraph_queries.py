@@ -9,7 +9,7 @@ import pandas as pd
 from neo4j import GraphDatabase
 
 ROOT = Path(__file__).resolve().parents[1]
-RES_DIR = ROOT / "result"
+RES_DIR = ROOT / "live_result"
 if not RES_DIR.exists():
     RES_DIR.mkdir()
 
@@ -91,3 +91,15 @@ with open(RES_DIR / "cypher_results.json", "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=2)
 driver.close()
 print("saved ->", RES_DIR / "cypher_results.json")
+
+# Preserve archived evidence, verify every edge in a separate output directory.
+with GraphDatabase.driver(URI, auth=AUTH) as live:
+    with live.session(database="lastfm") as session:
+        edges = pd.DataFrame([dict(r) for r in session.run(
+            "MATCH (a:User)-[:FRIEND]->(b:User) RETURN a.id AS src_id,b.id AS dst_id")])
+        targets = dict((r["id"],r["target"]) for r in session.run(
+            "MATCH (a:User) RETURN a.id AS id,a.target AS target"))
+arcs=set(edges.itertuples(index=False,name=None))
+assert len(arcs)==len(edges)==55612 and all((v,u) in arcs for u,v in arcs)
+assert targets==pd.read_csv(ROOT/'data/raw/lastfm_asia_target.csv').set_index('id').target.to_dict()
+edges.query('src_id < dst_id').sort_values(['src_id','dst_id']).to_csv(RES_DIR/'edges_from_tugraph.csv',index=False)

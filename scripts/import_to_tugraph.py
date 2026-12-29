@@ -26,14 +26,14 @@ def run(cypher, db=GRAPH, **params):
 
 
 # ------------------------------------------------------------------
-# 1) Reset graph (only our own experiment graph) and create schema
+# 1) Create new graph (only our own experiment graph) and create schema
 # ------------------------------------------------------------------
 t0 = time.time()
 with driver.session(database="default") as s:
     graphs = [r["graph_name"] for r in s.run("CALL dbms.graph.listGraphs()")]
 print("graphs before:", graphs)
 if GRAPH in graphs:
-    run("CALL dbms.graph.deleteGraph('lastfm')", db="default")
+    raise SystemExit("Graph already exists. Import cancelled.")
 
 run("CALL dbms.graph.createGraph('lastfm', 'LastFM Asia Social Network', 4096)", db="default")
 print("graph created:", GRAPH)

@@ -1,0 +1,10 @@
+{
+  "time": "2026-12-29T15:10:51.415513+08:00",
+  "graph": "lastfm",
+  "query": "CALL db.getVertexSchema('User')",
+  "rows": [
+    {
+      "schema": "{\"label\":\"User\",\"primary\":\"id\",\"properties\":[{\"index\":false,\"name\":\"feature_count\",\"optional\":false,\"type\":\"INT32\"},{\"index\":true,\"name\":\"id\",\"optional\":false,\"type\":\"INT64\",\"unique\":true},{\"index\":true,\"name\":\"target\",\"optional\":false,\"type\":\"INT32\",\"unique\":false},{\"index\":false,\"name\":\"features_json\",\"optional\":false,\"type\":\"STRING\"}],\"type\":\"VERTEX\"}"
+    }
+  ]
+}
