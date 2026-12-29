@@ -42,17 +42,6 @@ LastFM Asia 由研究者于 2020 年 3 月通过 Last.fm 公开接口采集，�
 
 绿色环节在 TuGraph 上执行，蓝色环节在本地准备数据或计算模型。每次在线分析先验证原图与清洗结果一致。模型输出按用户主键对应到独立子图，避免新增相似边改变原图上的中心性。
 
-**表 2　计算环境与版本依据**  
-*Table 2  Execution environment and version provenance*
-
-| 环节 | 软件和版本 | 核验依据 |
-|---|---|---|
-| 客户端 | macOS 13.7 arm64，PyCharm CE 2023.2.8 | 本机系统与应用信息 |
-| 运行环境 | Python 3.12.0b3，Neo4j 驱动 5.28.8 | PyCharm 测试运行器与依赖目录 |
-| 数据与图计算 | NumPy 2.1.3，pandas 2.2.3，NetworkX 3.6.1 | 项目安装记录 |
-| 训练和评估 | Gensim 4.4.0，scikit-learn 1.6.1 | 项目安装记录 |
-| 服务端 | TuGraph 4.5.2，Bolt 7687 | 版本取原实验记录，连接经实测 |
-
 ---
 ## 2　TuGraph 建模与查询
 
