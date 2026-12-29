@@ -603,73 +603,73 @@ RETURN r.position AS pos, count(r) AS links,
 </thead>
 <tbody>
 <tr>
-<td>图 15</td>
+<td>15</td>
 <td>图项目首页</td>
 <td>子图管理</td>
 <td>lastfm：1 类点 / 7,624 点，1 类边 / 55,612 边；lastfm_analysis_42：7,624 点、38,120 边</td>
 </tr>
 <tr>
-<td>图 16</td>
+<td>16</td>
 <td>图构建 · 模型定义</td>
 <td>User 与 FRIEND 图模型</td>
 <td>点类型 1 个（User），边类型 1 个（FRIEND 自环）</td>
 </tr>
 <tr>
-<td>图 17</td>
+<td>17</td>
 <td>图构建 · 编辑点类型</td>
 <td>User 属性与索引</td>
 <td>feature_count INT32、id INT64 主键、target INT32、features_json STRING；索引 #1 id 唯一、#2 target</td>
 </tr>
 <tr>
-<td>图 18</td>
+<td>18</td>
 <td>lastfm · 语句查询</td>
 <td>导入后节点、边数量</td>
 <td>User 7,624；FRIEND 55,612</td>
 </tr>
 <tr>
-<td>图 19</td>
+<td>19</td>
 <td>lastfm · 语句查询</td>
 <td>度排序 Cypher 结果</td>
 <td>7237：216，3530：175，4785：174，524：172，3450：159，2510：140，3597：124，6101：119</td>
 </tr>
 <tr>
-<td>图 20</td>
+<td>20</td>
 <td>lastfm · 图分析</td>
 <td>社交网络拓扑可视化</td>
 <td>用户 0 经 747 的两跳邻域，共 9 个顶点、8 条有向边</td>
 </tr>
 <tr>
-<td>图 21</td>
+<td>21</td>
 <td>lastfm · 语句查询</td>
 <td>原生 PageRank 前十名</td>
 <td>3530：0.051523，7237：0.050242，3450：0.046520，4785：0.043910，4811：0.036278</td>
 </tr>
 <tr>
-<td>图 22</td>
+<td>22</td>
 <td>lastfm · 语句查询</td>
 <td>0 至 1 最短路径</td>
 <td>nodeCount 7，totalCost 6，路径 0→747→3855→3655→6241→1222→1</td>
 </tr>
 <tr>
-<td>图 23</td>
+<td>23</td>
 <td>lastfm_analysis_42 · 语句查询</td>
 <td>分析结果规模</td>
 <td>Analysis 7,624 个顶点，27 个社区</td>
 </tr>
 <tr>
-<td>图 24</td>
+<td>24</td>
 <td>lastfm_analysis_42 · 语句查询</td>
 <td>用户 0 的 SIMILAR 出边</td>
 <td>3683、747、2545、7194、760，含名次、余弦相似度、好友标记与社区</td>
 </tr>
 <tr>
-<td>图 25</td>
+<td>25</td>
 <td>lastfm_analysis_42 · 语句查询</td>
 <td>各名次近邻统计</td>
 <td>每个名次 7,624 条；直接好友 4,433、3,020、2,234、1,854、1,540</td>
 </tr>
 <tr>
-<td>图 26</td>
+<td>26</td>
 <td>lastfm_analysis_42 · 图分析</td>
 <td>SIMILAR 关系图谱视图</td>
 <td>顶点标签为 id，边标签为名次 position</td>
