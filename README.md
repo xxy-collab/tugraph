@@ -380,7 +380,7 @@ if r.random() < weight / max(1, 1/q):
 ---
 ## 8　结论、复杂度与局限
 
-**网络结构。** 以用户 0 为源点的搜索覆盖全部节点。87.39% 的无向边连接相同国家标签的用户，为仅用拓扑预测国家标签提供了经验依据。该比例受类别分布影响，不能据此推断地理位置造成好友关系。
+**网络结构。** 以用户 0 为源点的搜索覆盖全部节点。87.39% 的无向边连接相同国家标签的用户，为仅用拓扑预测国家标签提供了经验依据。
 
 **算法比较。** 均匀初值下的 PageRank 与原生结果存在差异，采用叶节点初值能在六个轮次复现原生分值。Louvain 在五次实验中表现出较稳定的模块度，划分与国家标签只部分一致。社区发现与国家分类回答不同问题，不能按社区数是否等于 18 判断结果优劣。
 
@@ -402,10 +402,6 @@ if r.random() < weight / max(1, 1/q):
 
 r 为每节点游走次数，L 为游走长度，E 为训练轮数，P 为每轮上下文正样本对数，K 为负样本数。此表 d 表示嵌入维度。在线实现按 B=256 行分块计算相似度，逐行完整稳定排序。分块减少峰值内存，全图两两比较的计算量仍随用户数平方增长。
 
-### 8.2　复现实验的边界
-
-附录 B、C 给出在线数据证据。原始图与分析图分开存储，因此写入 SIMILAR 不会改变 FRIEND 的度分布。原图发生变化后需重新导出并训练，旧的向量与相似关系只能解释对应快照。
-
 ---
 ## 参考文献
 
@@ -425,18 +421,8 @@ r 为每节点游走次数，L 为游走长度，E 为训练轮数，P 为每轮
 
 [8] NETWORKX DEVELOPERS. Asynchronous label propagation communities[EB/OL]. [算法说明](https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.community.label_propagation.asyn_lpa_communities.html).
 
-## 附录 A　实验复现
-
-在 PyCharm 中选择 Python 3.12，安装 requirements.txt，设置 PYTHONHASHSEED=42。依次运行 experiment.py、analysis.py、visual.py 和 report.py。原始文件位于 data/raw，TuGraph 存档与复核明细位于 result，test_42.txt 至 test_44.txt 记录测试用户编号。图表同时输出 SVG 和 300 dpi PNG。
-
-如需核对在线实例，设置环境变量 TUGRAPH_URI、TUGRAPH_USER、TUGRAPH_PASSWORD，运行 scripts/run_tugraph_queries.py，输出至 live_result。仅在空白实例首次建图时运行 scripts/preprocess.py 和 scripts/import_to_tugraph.py。已有同名子图时导入脚本会停止。
-
-PyCharm 测试运行器先运行 test_pipeline.py 复核在线基准与写回结果。test_rank.py 只读采集六组原生向量，test_diag.py 使用同一边表复算。test_art.py 和 test_equations.py 分别生成示意图与公式，随后运行 report.py。仓库已附六轮分值与边表，可直接离线运行 test_diag.py 复算。网络连接与发布选项见《在线流程》。
-
 ---
-## 附录 B　TuGraph 在线核验与结果回写
-
-2026 年 12 月 29 日通过 Bolt 采集在线查询记录。下表按实验环节列出结果，编号与 evidence 目录中的 JSON 文件对应。每份记录保存采集时间、执行子图、查询语句及返回行。子图清单仅保留本实验使用的两个子图。对应 Web 界面截图见附录 D。
+## 附录 A　TuGraph 在线核验与结果回写
 
 **表 10　在线核验记录**  
 *Table 10  Online verification records*
@@ -452,7 +438,7 @@ PyCharm 测试运行器先运行 test_pipeline.py 复核在线基准与写回结
 | 07 | 最短路径 | 0 至 1 的路径包含 7 个顶点，代价 6 |
 | 08a、08b | 分析结果 | 7,624 个 Analysis 顶点，27 个社区，向量维度 64 |
 
-### B.1　两跳邻域与路径核验
+### A.1　两跳邻域与路径核验
 
 在 lastfm 中查询用户 0 的两跳路径，排除返回起点的路径。返回结果中，中间节点均为 747，终点分别为 2020、3683、3855、4704、5610、5892 和 6363。其中 3855 位于第 3 节所列最短路径上。该查询提取的是经 747 的路径，未检验所有二跳用户之间是否互为好友。
 
@@ -461,7 +447,7 @@ MATCH (a:User {id:0})-[:FRIEND]->(b:User)-[:FRIEND]->(c:User)
 WHERE c.id <> a.id RETURN a.id AS src, b.id AS mid, c.id AS dst;
 ```
 
-### B.2　独立子图中的分析结果
+### A.2　独立子图中的分析结果
 
 为保持原图拓扑不变，在 lastfm_analysis_42 中以 id 为主键保存 Analysis 顶点。community 为种子 42 的 Louvain 社区按规模降序排列后的编号，从 1 起算。embedding 为种子 42、p=q=1 的 Node2Vec 向量，以 JSON 数组字符串保存。两个子图通过相同的用户编号对应。
 
@@ -475,15 +461,15 @@ MATCH (n:Analysis) RETURN n.id AS id, n.community AS community,
 用户 0 属于第 7 社区，向量前三项约为 0.16343、0.09187、−0.11514。逐条读取全部顶点并解析向量后，7,624 个用户编号、社区编号、维度与 487,936 个向量分量均与本地结果一致。该核验确认了结果的存储完整性，算法训练仍在本地完成。
 
 ---
-## 附录 C　TuGraph 与 Python 联合分析
+## 附录 B　TuGraph 与 Python 联合分析
 
-### C.1　从原始数据到相似关系图
+### B.1　从原始数据到相似关系图
 
 在线流程以 test_pipeline.py 为入口。先对原始关系去重并双向展开，复用 lastfm 中的 User 和 FRIEND 模型。通过 Cypher 获取用户标签、关系、PageRank 与最短路径。核验全部端点和标签后，在 Python 中以实时导出图重新训练 64 维 Node2Vec，并计算 Louvain 社区。固定种子 42，重新计算的向量与分析子图中的向量逐项一致。
 
 将回读向量按行归一化，分块计算余弦相似度。排除自身后按相似度降序选取五位近邻，同分时按用户编号升序排列。将结果分批写入分析子图的有向边 SIMILAR，分别保存名次 position、相似度 cosine 和原图好友标记 friend_flag。两个用户互选时保留两条边。原图 FRIEND 关系保持不变。
 
-### C.2　查询与可视化验证
+### B.2　查询与可视化验证
 
 在 lastfm_analysis_42 中执行第一条语句获得图视图所需的五条路径，第二条按名次汇总直接好友数。只有完整回读的端点、名次、相似度、好友标记及两端社区与本地结果一致时才通过检查。相似度比较的绝对误差容限为 10⁻¹⁰。
 
@@ -506,7 +492,7 @@ Python 根据 TuGraph 回读数据绘制。左图数值为余弦相似度，橙�
 用户 0 的首位近邻为 3683，唯一直接好友 747 排第二。全图 38,120 条近邻关系中，35,589 条位于同一社区（93.36%），13,081 条对应原图直接好友（34.32%）。从第一名到第五名，直接好友占比从 58.15% 降至 20.20%，同社区占比仍超过 90%。嵌入近邻体现了超出直接邻接的社区联系。此处覆盖全部用户，与第 7 节限定度数并抽样的评价口径不同。
 
 ---
-## 附录 D　TuGraph 平台操作截图
+## 附录 C　TuGraph 平台操作截图
 
 2026 年 12 月 29 日在 TuGraph 4.5.2 Web 界面按实验步骤逐项截图，覆盖子图管理、图模型、数据导入计数、Cypher 查询、社交网络拓扑可视化、原生 PageRank、最短路径，以及分析子图的结果回写与回读。截图取自 1440×900 视口、2 倍像素比的浏览器渲染，数值与附录 B 的 Bolt 采集记录一致。查询页隐藏了图模型面板并展开结果区，以完整显示表格。
 
@@ -528,7 +514,7 @@ Python 根据 TuGraph 回读数据绘制。左图数值为余弦相似度，橙�
 | 25 | lastfm_analysis_42 · 语句查询 | 各名次近邻统计 | 每个名次 7,624 条；直接好友 4,433、3,020、2,234、1,854、1,540 |
 | 26 | lastfm_analysis_42 · 图分析 | SIMILAR 关系图谱视图 | 顶点标签为 id，边标签为名次 position |
 
-### D.1　子图管理与图模型
+### C.1　子图管理与图模型
 
 首页以卡片列出各图项目及点、边规模。lastfm 卡片显示 7,624 个点、55,612 条边，lastfm_analysis_42 显示 7,624 个点、38,120 条边，后者等于 7,624 名用户各 5 条有向近邻关系。
 
@@ -551,7 +537,7 @@ Python 根据 TuGraph 回读数据绘制。左图数值为余弦相似度，橙�
 **图 17　User 点类型的属性与索引**  
 *Fig. 17  Properties and indexes of vertex type User*
 
-### D.2　导入计数与 Cypher 查询
+### C.2　导入计数与 Cypher 查询
 
 在 lastfm 的语句查询页执行 `CALL dbms.meta.countDetail()`，返回 User 7,624 个、FRIEND 55,612 条，与附录 B 编号 03 的 Bolt 记录一致。
 
@@ -567,7 +553,7 @@ Python 根据 TuGraph 回读数据绘制。左图数值为余弦相似度，橙�
 **图 19　Cypher 度排序查询结果**  
 *Fig. 19  Degree ranking returned by Cypher*
 
-### D.3　社交网络拓扑可视化
+### C.3　社交网络拓扑可视化
 
 在图分析页执行两跳路径查询，画布以力导向布局绘出用户 0 的邻域：中心为唯一直接好友 747，周围依次为起点 0 与二跳用户 2020、3683、3855、4704、5610、5892、6363。顶点样式选择 User 点类型并将文本对应属性设为 ID，使标签显示用户编号。
 
@@ -576,7 +562,7 @@ Python 根据 TuGraph 回读数据绘制。左图数值为余弦相似度，橙�
 **图 20　用户 0 的两跳社交网络拓扑**  
 *Fig. 20  Two-hop social network topology around user 0*
 
-### D.4　原生 PageRank 与最短路径
+### C.4　原生 PageRank 与最短路径
 
 原生 PageRank 第 30 轮的前十名由 `algo.pagerank` 直接返回。界面显示 3530 得分 0.05152291795850677，7237 得分 0.050242413926323407，与第 4 节的归一化交叉验证和附录 B 编号 06 的记录一致。
 
@@ -592,7 +578,7 @@ Python 根据 TuGraph 回读数据绘制。左图数值为余弦相似度，橙�
 **图 22　用户 0 至用户 1 的最短路径**  
 *Fig. 22  Shortest path from user 0 to user 1*
 
-### D.5　分析子图的结果回写与查询
+### C.5　分析子图的结果回写与查询
 
 切换到 lastfm_analysis_42 后，Analysis 顶点共 7,624 个，按规模降序编号的社区共 27 个，与种子 42 的 Louvain 划分一致。
 
